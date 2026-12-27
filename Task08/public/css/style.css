@@ -1,0 +1,326 @@
+
+/* =========================================
+   1. Шрифты
+   ========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Roboto:wght@400;500;600;700&display=swap');
+
+
+/* =========================================
+   2. Цветовая палитра и основные настройки
+   ========================================= */
+
+:root {
+    --navy: #05386B;
+    --teal: #379683;
+    --green: #5CDB95;
+    --mint: #8EE4AF;
+    --pale-green: #EDF5E1;
+
+    --background: #F8FAF8;
+    --surface: #FFFFFF;
+    --text: #263746;
+    --muted: #718096;
+    --border: #DCE5E1;
+
+    --danger: #B94A48;
+
+    --radius: 4px;
+    --shadow: 0 2px 8px rgba(5, 56, 107, 0.05);
+}
+
+
+/* =========================================
+   3. Базовые стили
+   ========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 36px 5%;
+    background: var(--background);
+    color: var(--text);
+
+    font-family: 'Roboto', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+    color: var(--navy);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+h1 {
+    margin: 0 0 28px;
+    font-size: 28px;
+}
+
+h2 {
+    margin: 28px 0 18px;
+    font-size: 21px;
+}
+
+h3 {
+    font-size: 17px;
+}
+
+p {
+    margin: 12px 0;
+}
+
+a {
+    color: var(--teal);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+a:hover {
+    color: var(--navy);
+    text-decoration: underline;
+}
+
+
+/* =========================================
+   4. Таблицы
+   ========================================= */
+
+table {
+    width: 100%;
+    margin: 22px 0;
+    border-collapse: collapse;
+    background: var(--surface);
+    box-shadow: var(--shadow);
+}
+
+th,
+td {
+    padding: 13px 15px;
+    border: none;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: middle;
+}
+
+th {
+    background: var(--navy);
+    color: #FFFFFF;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+}
+
+td {
+    font-size: 14px;
+}
+
+tbody tr {
+    transition: background 0.15s ease;
+}
+
+tbody tr:hover {
+    background: #F1F7F3;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+
+/* =========================================
+   5. Формы и поля ввода
+   ========================================= */
+
+form {
+    margin: 18px 0;
+}
+
+label {
+    display: inline-block;
+    margin: 10px 0 6px;
+    color: var(--text);
+    font-weight: 500;
+}
+
+input,
+select,
+textarea {
+    max-width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #C9D7D1;
+    border-radius: var(--radius);
+    background: #FFFFFF;
+    color: var(--text);
+
+    font-family: 'Roboto', sans-serif;
+    font-size: 14px;
+
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--teal);
+    box-shadow: 0 0 0 2px rgba(55, 150, 131, 0.12);
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+    accent-color: var(--teal);
+}
+
+input[type="radio"] {
+    margin-right: 5px;
+}
+
+textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+select {
+    cursor: pointer;
+}
+
+
+/* =========================================
+   6. Кнопки
+   ========================================= */
+
+button,
+input[type="submit"] {
+    display: inline-block;
+    padding: 10px 17px;
+    border: 1px solid var(--teal);
+    border-radius: var(--radius);
+
+    background: var(--teal);
+    color: #FFFFFF;
+
+    font-family: 'Roboto', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+
+    cursor: pointer;
+    transition: background 0.2s ease,
+                border-color 0.2s ease,
+                transform 0.15s ease;
+}
+
+button:hover,
+input[type="submit"]:hover {
+    border-color: var(--navy);
+    background: var(--navy);
+}
+
+button:active,
+input[type="submit"]:active {
+    transform: translateY(1px);
+}
+
+
+/* =========================================
+   7. Ссылки-действия
+   ========================================= */
+
+td a {
+    display: inline-block;
+    margin: 2px 5px 2px 0;
+}
+
+a[href*="delete"] {
+    color: var(--danger);
+}
+
+a[href*="delete"]:hover {
+    color: #873331;
+}
+
+
+/* =========================================
+   8. Служебные и информационные элементы
+   ========================================= */
+
+hr {
+    height: 1px;
+    margin: 25px 0;
+    border: none;
+    background: var(--border);
+}
+
+small {
+    color: var(--muted);
+}
+
+strong {
+    font-weight: 600;
+}
+
+.error {
+    margin: 15px 0;
+    padding: 12px 15px;
+    border-left: 3px solid var(--danger);
+    background: #FBEDEC;
+    color: #873331;
+}
+
+.success {
+    margin: 15px 0;
+    padding: 12px 15px;
+    border-left: 3px solid var(--teal);
+    background: var(--pale-green);
+    color: var(--navy);
+}
+
+
+/* =========================================
+   9. Адаптация для небольших экранов
+   ========================================= */
+
+@media (max-width: 768px) {
+    body {
+        padding: 22px 4%;
+    }
+
+    h1 {
+        font-size: 23px;
+    }
+
+    h2 {
+        font-size: 19px;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+    th,
+    td {
+        padding: 10px 12px;
+    }
+
+    input,
+    select,
+    textarea {
+        width: 100%;
+    }
+
+    input[type="radio"],
+    input[type="checkbox"] {
+        width: auto;
+    }
+}
